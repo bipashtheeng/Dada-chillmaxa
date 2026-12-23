@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Something is waiting for you💙</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: radial-gradient(circle, #263e70, #080d20 75%);
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* ENTRY SCREEN */
+#entry {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #203d72, #080d20 75%);
+  transition: opacity 1.2s, visibility 1.2s;
+}
+
+#entry.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.entry-icon {
+  font-size: 85px;
+  animation: float 2s infinite ease-in-out;
+  filter: drop-shadow(0 0 20px #00cfff);
+}
+
+#entry h1 {
+  color: #a9efff;
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px #00cfff;
+  font-size: 25px;
+}
+
+#enterBtn {
+  border: 2px solid #8eeaff;
+  background: transparent;
+  color: white;
+  border-radius: 40px;
+  padding: 16px 32px;
+  font-size: 16px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #00cfff88;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.07); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-12px); }
+}
+
+/* MAIN PAGE */
+#main {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 25px 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.85);
+  transition: 1.2s ease;
+}
+
+#main.show {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.scene {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+}
+
+h2 {
+  color: #a7efff;
+  text-shadow: 0 0 15px #00cfff;
+  letter-spacing: 2px;
+  font-size: clamp(25px, 6vw, 34px);
+  margin-bottom: 15px;
+}
+
+svg {
+  width: 100%;
+  max-width: 390px;
+  overflow: visible;
+}
+
+.dora {
+  animation: bob 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes bob {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* HAND MOVEMENT */
+.hand-action {
+  transform-box: view-box;
+  transform-origin: 276px 208px;
+  animation: hand-to-mouth 2.5s ease-in-out infinite;
+}
+
+@keyframes hand-to-mouth {
+  0%, 15%, 100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  35%, 60% {
+    transform: translate(-12px, -18px) rotate(-20deg);
+  }
+
+  75% {
+    transform: translate(-8px, -10px) rotate(-10deg);
+  }
+}
+
+/* MOUTH MOVEMENT */
+.mouth {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mouth-open 2.5s ease-in-out infinite;
+}
+
+@keyframes mouth-open {
+  0%, 25%, 100% { transform: scaleY(.5); }
+  40%, 65% { transform: scaleY(1.5); }
+}
+
+/* SMOKE RINGS */
+.smoke-ring {
+  fill: none;
+  stroke: rgba(245,250,255,.9);
+  stroke-width: 6;
+  filter: drop-shadow(0 0 7px #d9f7ff);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring 2.5s ease-out infinite;
+}
+
+.ring2 { animation-delay: .83s; }
+.ring3 { animation-delay: 1.66s; }
+
+@keyframes ring {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) scale(.15);
+  }
+
+  15% { opacity: .9; }
+  65% { opacity: .6; }
+
+  100% {
+    opacity: 0;
+    transform: translate(100px,-35px) scale(1.6);
+  }
+}
+
+/* HOOKAH */
+.glow {
+  animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 3px orange); }
+  to { filter: drop-shadow(0 0 15px red); }
+}
+
+/* WATERMARK */
+.watermark {
+  margin-top: 18px;
+  padding-bottom: 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,.45);
+  font-family: Arial, sans-serif;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENTRY -->
+<div id="entry">
+  <div class="entry-icon">🔵</div>
+
+  <h1>मुनी थिच्दे</h1>
+
+  <p>Something funny is waiting for you 😂</p>
+
+  <button id="enterBtn" onclick="enterWorld()">
+    TAP TO ENTER 💙
+  </button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div class="scene">
+
+    <h2>दादा अहिले चिल मा छ</h2>
+
+    <svg viewBox="0 0 400 440">
+
+      <ellipse cx="195" cy="390" rx="120" ry="16"
+      fill="#000" opacity=".4"/>
+
+      <!-- Smoke rings -->
+      <g>
+        <ellipse class="smoke-ring"
+        cx="270" cy="185" rx="12" ry="9"/>
+
+        <ellipse class="smoke-ring ring2"
+        cx="270" cy="185" rx="12" ry="9"/>
+
+        <ellipse class="smoke-ring ring3"
+        cx="270" cy="185" rx="12" ry="9"/>
+      </g>
+
+      <g class="dora">
+
+        <!-- BODY -->
+        <ellipse cx="185" cy="295" rx="78" ry="90"
+        fill="#079de0" stroke="#07558a" stroke-width="4"/>
+
+        <ellipse cx="185" cy="310" rx="57" ry="68"
+        fill="white" stroke="#aaa" stroke-width="2"/>
+
+        <!-- FEET -->
+        <ellipse cx="140" cy="370" rx="43" ry="18"
+        fill="white" stroke="#222" stroke-width="3"/>
+
+        <ellipse cx="230" cy="370" rx="43" ry="18"
+        fill="white" stroke="#222" stroke-width="3"/>
+
+        <!-- LEFT HAND -->
+        <path d="M120 250 Q65 270 100 310"
+        stroke="#079de0" stroke-width="28"
+        fill="none" stroke-linecap="round"/>
+
+        <circle cx="99" cy="311" r="17" fill="white"/>
+
+        <!-- HEAD -->
+        <ellipse cx="185" cy="155" rx="105" ry="100"
+        fill="#079de0" stroke="#07558a" stroke-width="4"/>
+
+        <!-- FACE -->
+        <ellipse cx="185" cy="170" rx="87" ry="77"
+        fill="white" stroke="#ddd" stroke-width="2"/>
+
+        <!-- EYES -->
+        <ellipse cx="155" cy="112" rx="19" ry="26"
+        fill="white" stroke="#222" stroke-width="2"/>
+
+        <ellipse cx="212" cy="112" rx="19" ry="26"
+        fill="white" stroke="#222" stroke-width="2"/>
+
+        <ellipse cx="162" cy="120" rx="6" ry="9" fill="#111"/>
+        <ellipse cx="205" cy="120" rx="6" ry="9" fill="#111"/>
+
+        <!-- NOSE -->
+        <circle cx="185" cy="151" r="12"
+        fill="#e60036" stroke="#222" stroke-width="2"/>
+
+        <path d="M185 163 L185 197"
+        stroke="#222" stroke-width="2"/>
+
+        <!-- WHISKERS -->
+        <g stroke="#222" stroke-width="2" fill="none">
+          <path d="M110 160 L165 170"/>
+          <path d="M108 180 L165 180"/>
+          <path d="M112 200 L165 190"/>
+          <path d="M205 170 L260 160"/>
+          <path d="M205 180 L262 180"/>
+          <path d="M205 190 L258 200"/>
+        </g>
+
+        <!-- MOUTH -->
+        <g class="mouth">
+          <ellipse cx="185" cy="207" rx="11" ry="7"
+          fill="#222"/>
+
+          <ellipse cx="185" cy="207" rx="5" ry="3"
+          fill="#e86b85"/>
+        </g>
+
+        <!-- COLLAR -->
+        <path d="M110 245 Q185 270 260 245"
+        stroke="#e60036" stroke-width="10" fill="none"/>
+
+        <circle cx="185" cy="263" r="13"
+        fill="#ffd700" stroke="#8b6500" stroke-width="2"/>
+
+        <!-- RIGHT HAND: MOVES TO MOUTH -->
+        <g class="hand-action">
+          <path d="M250 250 Q290 255 275 210"
+          stroke="#079de0" stroke-width="27"
+          fill="none" stroke-linecap="round"/>
+
+          <circle cx="276" cy="208" r="16" fill="white"/>
+        </g>
+
+      </g>
+
+      <!-- HOOKAH -->
+      <g class="glow">
+        <path d="M290 315 L320 315 L315 370 L295 370 Z"
+        fill="#e23c42" stroke="#ffd38a" stroke-width="3"/>
+
+        <ellipse cx="305" cy="315" rx="18" ry="7"
+        fill="#ffcf70"/>
+
+        <rect x="298" y="270" width="14" height="44"
+        rx="5" fill="#d4a84c"/>
+
+        <path d="M300 270 L310 270 L315 255 L295 255 Z"
+        fill="#e34b35"/>
+
+        <circle cx="305" cy="255" r="8" fill="#ff8c00"/>
+      </g>
+
+      <!-- HOSE -->
+      <path d="M300 300 Q360 250 340 210 Q325 180 290 190"
+      stroke="#d6b46c" stroke-width="7"
+      fill="none" stroke-linecap="round"/>
+
+      <path d="M290 190 L270 180"
+      stroke="#d6b46c" stroke-width="8"
+      stroke-linecap="round"/>
+
+    </svg>
+
+    <p class="caption">
+      Tero dai lai Hoka man parxa tha xaina😂💨
+    </p>
+
+    <p class="watermark">
+      ©copyright-by-bipash2027
+    </p>
+
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="snaptik_7624014879837539592_v3.mp4" loop preload="auto"></audio>
+
+<script>
+const music = document.getElementById("music");
+
+function enterWorld() {
+
+  document.getElementById("entry").classList.add("hide");
+
+  document.getElementById("main").classList.add("show");
+
+  music.volume = 0.75;
+
+  music.play().catch(() => {
+    console.log("Music playback was blocked by browser.");
+  });
+
+}
+</script>
+
+</body>
+</html>
